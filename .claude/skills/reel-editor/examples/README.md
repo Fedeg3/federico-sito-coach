@@ -67,3 +67,10 @@
 - Tolto «Ossia» a inizio clip; sottotitoli: «vincente»→«avvincente», «riesce»→«riesci», CTA «scrivi il dialogo e li mando» → «SCRIVI DIALOGO E TE LI MANDO».
 - Musica richiesta dal brief ma nessun brano libero disponibile: consegnato senza, suggerito di aggiungerla dalla libreria musicale di Instagram al momento della pubblicazione.
 - Correzione di Federico: pause tolte (meglio 77 s con ritmo che 80 s con pause), titolo 0:00 più grande (Poppins ExtraBold 92). Attenzione: in `{COVER}` dopo una riga `{Y}` rimetti `{W}`, altrimenti anche le righe seguenti restano rosse.
+
+## Reel #24 «La valigia» (New York, all'aperto, camminando)
+- Clip mossi: stabilizzati prima con vidstab (shakiness=6, smoothing=18, optzoom=1) e collegati come `raw/`; zoom ridotto a 1,06/1,08.
+- Cielo coperto molto chiaro: grade che alza il viso senza recuperare il cielo (resta bruciato, accettabile).
+- Sottotitoli a y≈1478 (margin_v 400) finivano sulla bocca nelle inquadrature strette: abbassati a margin_v 330 (sotto il mento).
+- Rumore di strada: afftdn nr=10 nf=-30 tn=1, silence_db -24dB. Risultato -14,0 LUFS.
+- Etichette lunghe (fino a 27 caratteri) a size 70 stanno dentro i 1080 px.

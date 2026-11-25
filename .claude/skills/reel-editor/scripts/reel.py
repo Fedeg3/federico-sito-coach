@@ -322,6 +322,7 @@ def cmd_render(name):
 
 def cmd_export(name, outdir):
     src = W(f'{name}.mp4')
+    os.makedirs(outdir, exist_ok=True)
     dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', src],
                                capture_output=True, text=True).stdout)
     vk = int((28 * 8 * 1024) / dur - 140)          # ~28 MB totali, audio 128k
