@@ -84,7 +84,7 @@ Copertina del quaderno «Ormai sono così»: se manca, ritagliala dal Reel 22 su
 I clip dal telefono devono essere condivisi con link: se `download` restituisce una pagina HTML di login, chiedi a Federico di aprire la cartella REELS a «Chiunque abbia il link».
 
 ## Decisioni di Federico (5/12/2026, Reel #27)
-- **Niente file copertina JPG**: non la usa. Consegna solo MP4 + caption. Il fotogramma di copertina indicato nel brief va passato a Metricool come `videoCoverMilliseconds`.
+- **Niente file copertina JPG**: non la usa. Consegna solo MP4 + caption. Copertina su IG = SEMPRE il fotogramma 0:00 (titolo d'apertura): su Metricool `videoCoverMilliseconds: 0`, anche se il brief indica un altro fotogramma.
 - **Mixkit autorizzato** per b-roll gratuito (licenza Mixkit, uso commerciale, senza attribuzione): host `mixkit.co`, `assets.mixkit.co` già aperti nell'ambiente.
 - La cartella Drive **REELS** resta aperta a «Chiunque abbia il link»: `reel.py download` funziona sempre.
 - **Programmazione su Metricool** (solo quando Federico lo chiede esplicitamente, con data e ora): brand `federico_grianti_coach` (blogId 7993184, fuso Europe/London). Federico carica l'MP4 nella cartella REELS; come media usa il link diretto pubblico `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t` (non serve collegare Drive a Metricool). `instagramData.type = REEL`, caption del copione così com'è.
