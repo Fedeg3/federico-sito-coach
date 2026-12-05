@@ -74,3 +74,11 @@ Nota tecnica: il render lavora un pezzo alla volta e poi concatena (un unico fil
 ## Consegna e messaggio finale
 
 In italiano e conciso: cosa hai tagliato e perché (soprattutto le riprese scartate), le scelte che deve confermare, le frasi del copione mancanti, e le prossime azioni (guardare, correggere, pubblicare, rimettere privata la cartella). Non modificare il reel dopo la consegna se Federico non lo chiede.
+
+## Sfondo sfocato (dal Reel #26/#27, richiesto da Federico)
+Effetto "ritratto": persona nitida, stanza sfocata. Prima del `cut`, per ogni clip:
+`pip install mediapipe opencv-python-headless` (+ `apt-get install -y libegl1 libgles2`), modello
+`https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/latest/selfie_multiclass_256x256.tflite`, poi
+`python3 -I scripts/blurbg.py raw/<clip>.mp4 <work>/blur/<clip>.mp4 <modello> 14` (sigma 14; ~5× il tempo reale) e `raw` → link a `blur/`.
+Copertina del quaderno «Ormai sono così»: se manca, ritagliala dal Reel 22 su Drive (fotogramma 87 s, x 201-469, y 341-735).
+I clip dal telefono devono essere condivisi con link: se `download` restituisce una pagina HTML di login, chiedi a Federico di aprire la cartella REELS a «Chiunque abbia il link».
