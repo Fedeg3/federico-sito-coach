@@ -82,3 +82,9 @@ Effetto "ritratto": persona nitida, stanza sfocata. Prima del `cut`, per ogni cl
 `python3 -I scripts/blurbg.py raw/<clip>.mp4 <work>/blur/<clip>.mp4 <modello> 14` (sigma 14; ~5× il tempo reale) e `raw` → link a `blur/`.
 Copertina del quaderno «Ormai sono così»: se manca, ritagliala dal Reel 22 su Drive (fotogramma 87 s, x 201-469, y 341-735).
 I clip dal telefono devono essere condivisi con link: se `download` restituisce una pagina HTML di login, chiedi a Federico di aprire la cartella REELS a «Chiunque abbia il link».
+
+## Decisioni di Federico (5/12/2026, Reel #27)
+- **Niente file copertina JPG**: non la usa. Consegna solo MP4 + caption. Il fotogramma di copertina indicato nel brief va passato a Metricool come `videoCoverMilliseconds`.
+- **Mixkit autorizzato** per b-roll gratuito (licenza Mixkit, uso commerciale, senza attribuzione): host `mixkit.co`, `assets.mixkit.co` già aperti nell'ambiente.
+- La cartella Drive **REELS** resta aperta a «Chiunque abbia il link»: `reel.py download` funziona sempre.
+- **Programmazione su Metricool** (solo quando Federico lo chiede esplicitamente, con data e ora): brand `federico_grianti_coach` (blogId 7993184, fuso Europe/London). Federico carica l'MP4 nella cartella REELS; come media usa il link diretto pubblico `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t` (non serve collegare Drive a Metricool). `instagramData.type = REEL`, caption del copione così com'è.
