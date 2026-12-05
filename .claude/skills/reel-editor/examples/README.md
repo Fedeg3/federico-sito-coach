@@ -74,3 +74,8 @@
 - Sottotitoli a y≈1478 (margin_v 400) finivano sulla bocca nelle inquadrature strette: abbassati a margin_v 330 (sotto il mento).
 - Rumore di strada: afftdn nr=10 nf=-30 tn=1, silence_db -24dB. Risultato -14,0 LUFS.
 - Etichette lunghe (fino a 27 caratteri) a size 70 stanno dentro i 1080 px.
+
+## Reel #27 v2 «La tua settimana» — b-roll generato
+- Nessun b-roll girato: tre inserti a schermo intero fatti in Python/PIL (`reel27/foglio_animato.py`): foglio della settimana su sfondo della stanza sfocato, parole scritte "a mano" (Caveat) a tempo con la voce, cerchio rosso su «posso cominciare già adesso». Inseriti come `brolls.json` (clip in `raw/`, zoom 1.0, grade "null"); la voce continua sotto.
+- Le librerie stock (Pexels, Pixabay, Mixkit) sono bloccate dalla rete; scaricare da Mixkit richiede un permesso esplicito di Federico.
+- Copertina dal fotogramma con foglio + cerchio + etichetta (34,5 s).
