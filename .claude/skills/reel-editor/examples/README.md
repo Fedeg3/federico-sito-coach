@@ -79,3 +79,8 @@
 - Nessun b-roll girato: tre inserti a schermo intero fatti in Python/PIL (`reel27/foglio_animato.py`): foglio della settimana su sfondo della stanza sfocato, parole scritte "a mano" (Caveat) a tempo con la voce, cerchio rosso su «posso cominciare già adesso». Inseriti come `brolls.json` (clip in `raw/`, zoom 1.0, grade "null"); la voce continua sotto.
 - Le librerie stock (Pexels, Pixabay, Mixkit) sono bloccate dalla rete; scaricare da Mixkit richiede un permesso esplicito di Federico.
 - Copertina dal fotogramma con foglio + cerchio + etichetta (34,5 s).
+
+## Reel #28 «I primi due anni» — b-roll da Mixkit
+- Ricerca: `curl -A "Mozilla/5.0" https://mixkit.co/free-stock-video/<parola>/` → slug `titolo-ID`; nella pagina del video ci sono gli URL mp4 (vecchi ID: `assets.mixkit.co/videos/ID/ID-1080.mp4`; nuovi: `active_storage/video_items/...-720.mp4`) e la licenza (usare solo «Mixkit Stock Video Free License», NON «Restricted»).
+- Usati: 41183 (mani su MacBook, già verticale) su «ho aperto il computer»; 44496 (tramonto sul mare) su «la vacanza prima o poi finisce»; 99909 (mano che scrive una lista) su «l'elenco di tutto quello che sapevo fare bene».
+- Clip orizzontali dove il soggetto non sta in un ritaglio 9:16: layout "blur-fill" (stesso clip sfocato a tutto schermo + clip nitido largo 1080 al centro, y 560-1405), pre-renderizzato in `raw/br_*.mp4`.
