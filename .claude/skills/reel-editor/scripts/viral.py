@@ -40,6 +40,7 @@ Style: Sub,Poppins ExtraBold,90,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,
 Style: Hook,Poppins ExtraBold,124,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,5,5,60,60,0,1
 Style: Big,Poppins ExtraBold,190,&H0000D7FF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,9,7,5,40,40,0,1
 Style: Small,Poppins ExtraBold,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,3,5,60,60,0,1
+Style: Col,Poppins ExtraBold,84,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
 Style: CTA,Poppins ExtraBold,84,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,22,0,5,60,60,0,1
 
 [Events]
@@ -87,12 +88,24 @@ def cmd_ass(work):
             parts.append(Y + t + Wh if key.match(core) else t)
         hook = st < C.get('hook_until', 1.9)
         pos = r'{\pos(540,1330)}' if hook else ''
-        ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},{'Hook' if hook else 'Sub'},,0,0,0,,{pos}{POP}{' '.join(parts)}")
+        ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},{'Hook' if hook else 'Sub'},,0,0,0,,{pos}{'' if st < 0.05 else POP}{' '.join(parts)}")
     for a, b, big, col, small in C.get('inserts', []):
         size = 190 if len(big) <= 7 else 150
-        ev.append(f'Dialogue: 2,{ts(a)},{ts(b)},Big,,0,0,0,,{{\\pos(540,440)\\c{COL.get(col, col)}\\fs{size}}}{BIG}{big}')
+        ev.append(f'Dialogue: 2,{ts(a)},{ts(b)},Big,,0,0,0,,{{\\pos(540,440)\\c{COL.get(col, col)}\\fs{size}}}{BIG if a > 0.05 else ''}{big}')
         if small:
-            ev.append(f'Dialogue: 2,{ts(a + 0.12)},{ts(b)},Small,,0,0,0,,{{\\pos(540,580)\\fad(90,120)}}{small}')
+            ev.append(f'Dialogue: 2,{ts(a + 0.12 if a > 0.05 else a)},{ts(b)},Small,,0,0,0,,{{\\pos(540,580)\\fad({90 if a > 0.05 else 0},120)}}{small}')
+    if C.get('columns'):   # scheda "foglio" a due colonne (fotogramma da salvare): [start, end, sinistra, destra]
+        a, b, left, right = C['columns']
+        x0, y0, w, h = 90, 340, 900, 420
+        card = (r'{\an7\pos(0,0)\bord0\shad0\1c&HFAFAFA&\p1\fad(150,150)}'
+                f'm {x0} {y0} l {x0 + w} {y0} l {x0 + w} {y0 + h} l {x0} {y0 + h}')
+        line = (r'{\an7\pos(0,0)\bord0\shad0\1c&H303030&\p1\fad(150,150)}'
+                f'm 537 {y0 + 40} l 543 {y0 + 40} l 543 {y0 + h - 40} l 537 {y0 + h - 40}')
+        ev.append(f'Dialogue: 3,{ts(a)},{ts(b)},Small,,0,0,0,,{card}')
+        ev.append(f'Dialogue: 4,{ts(a)},{ts(b)},Small,,0,0,0,,{line}')
+        for x, txt, col in ((315, left, '&H0040A040&'), (765, right, '&H001C1CD4&')):
+            ev.append(f'Dialogue: 5,{ts(a + 0.15)},{ts(b)},Col,,0,0,0,,'
+                      f'{{\\pos({x},{y0 + h // 2})\\c{col}\\fad(120,150)}}{txt}')
     if C.get('cta'):
         a, b, t = C['cta']
         t = t.replace('{R}', r'{\c&H001C1CD4&}').replace('{K}', r'{\c&H000000&}')
