@@ -88,3 +88,14 @@ I clip dal telefono devono essere condivisi con link: se `download` restituisce 
 - **Mixkit autorizzato** per b-roll gratuito (licenza Mixkit, uso commerciale, senza attribuzione): host `mixkit.co`, `assets.mixkit.co` già aperti nell'ambiente.
 - La cartella Drive **REELS** resta aperta a «Chiunque abbia il link»: `reel.py download` funziona sempre.
 - **Programmazione su Metricool** (solo quando Federico lo chiede esplicitamente, con data e ora): brand `federico_grianti_coach` (blogId 7993184, fuso Europe/London). Federico carica l'MP4 nella cartella REELS; come media usa il link diretto pubblico `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t` (non serve collegare Drive a Metricool). `instagramData.type = REEL`, caption del copione così com'è.
+
+## Formato "virale" (approvato da Federico il 12/12/2026, test sul #28 → standard dal Reel #29)
+Ispirato a uno short esplicativo virale: stessi contenuti di Federico, cambia il montaggio. Esempio completo: `examples/reel28_virale/`.
+- **Hook a freddo**: la frase più forte va per prima (es. «Adesso che faccio?»), grande (stile Hook, 124) sul petto dal fotogramma 0 = copertina IG. Poi il contesto. Niente cartello titolo `{COVER}`.
+- **Sottotitoli**: minuscolo da frase (NON tutto maiuscolo), Poppins ExtraBold 90, bianco con contorno nero, 2-3 parole, pop-in a scatto, parola chiave gialla, terzo inferiore.
+- **Niente titoli nei riquadri neri**: i numeri e le parole chiave del copione diventano grandi inserti animati (190 px, y≈440 sopra la testa, sottotitolo piccolo a y≈580) con effetto "pop". Solo numeri presenti nel copione.
+- **Ritmo**: zoom/tagli ogni ~2 s (`style_override.json`: long_piece_s 3.2, target_shot_s 2.2, push 1.14, punch 1.18); b-roll frequenti (6-7 in 80 s), ognuno con un whoosh.
+- **Audio**: musica Mixkit (solo "Stock Music Free License") a -18 dB sotto la voce (~15 LU sotto), whoosh -15 dB, pop -12 dB, mix finale -14 LUFS.
+- **CTA**: unico riquadro bianco «Scrivi {R}PAROLA{K}\Nnei commenti» + popup del quaderno a sinistra (x40, y560, w270).
+- Comandi: `reel.py cut` → `reel.py words` → scrivere `viral.json` → `viral.py ass <work>` → `reel.py render --name X` → `viral.py mix <work> X` → `reel.py export --name X_mix`.
+- Riprese: chiedere a Federico 1-2 oggetti veri da mostrare in camera (quaderno, foto, biglietto) quando il copione lo permette.
