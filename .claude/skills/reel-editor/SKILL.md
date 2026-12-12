@@ -92,7 +92,8 @@ I clip dal telefono devono essere condivisi con link: se `download` restituisce 
 ## Formato "virale" (approvato da Federico il 12/12/2026, test sul #28 → standard dal Reel #29)
 Ispirato a uno short esplicativo virale: stessi contenuti di Federico, cambia il montaggio. Esempio completo: `examples/reel28_virale/`.
 - **Hook a freddo**: la frase più forte va per prima (es. «Adesso che faccio?»), grande (stile Hook, 124) sul petto dal fotogramma 0 = copertina IG. Poi il contesto. Niente cartello titolo `{COVER}`.
-- **Sottotitoli**: minuscolo da frase (NON tutto maiuscolo), Poppins ExtraBold 90, bianco con contorno nero, 2-3 parole, pop-in a scatto, parola chiave gialla, terzo inferiore.
+- **Sottotitoli**: minuscolo da frase (NON tutto maiuscolo), Poppins ExtraBold 90, bianco con contorno nero, 2-3 parole, pop-in a scatto, parola chiave gialla, margin_v 420 (Reel #29: a 560 coprivano la bocca).
+- **Titolo d'apertura** (`"title"` in viral.json): riquadro nero, riga 1 gialla 150 + riga 2 bianca 88, pieno dal fotogramma 0 (Federico: senza riquadro si vedeva poco).
 - **Niente titoli nei riquadri neri**: i numeri e le parole chiave del copione diventano grandi inserti animati (190 px, y≈440 sopra la testa, sottotitolo piccolo a y≈580) con effetto "pop". Solo numeri presenti nel copione.
 - **Ritmo**: zoom/tagli ogni ~2 s (`style_override.json`: long_piece_s 3.2, target_shot_s 2.2, push 1.14, punch 1.18); b-roll frequenti (6-7 in 80 s), ognuno con un whoosh.
 - **Audio**: musica Mixkit (solo "Stock Music Free License") a -18 dB sotto la voce (~15 LU sotto), whoosh -15 dB, pop -12 dB, mix finale -14 LUFS.

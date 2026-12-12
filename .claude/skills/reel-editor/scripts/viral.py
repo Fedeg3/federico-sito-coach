@@ -36,10 +36,11 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Poppins ExtraBold,90,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,4,2,70,70,560,1
+Style: Sub,Poppins ExtraBold,90,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,6,4,2,70,70,420,1
 Style: Hook,Poppins ExtraBold,124,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,8,5,5,60,60,0,1
 Style: Big,Poppins ExtraBold,190,&H0000D7FF,&H00FFFFFF,&H00000000,&H78000000,0,0,0,0,100,100,0,0,1,9,7,5,40,40,0,1
 Style: Small,Poppins ExtraBold,60,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,5,3,5,60,60,0,1
+Style: TitleBox,Poppins ExtraBold,150,&H0000D7FF,&H0000D7FF,&H00000000,&H1E000000,0,0,0,0,100,100,0,0,3,26,0,5,40,40,0,1
 Style: Col,Poppins ExtraBold,84,&H00000000,&H00000000,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,5,40,40,0,1
 Style: CTA,Poppins ExtraBold,84,&H00000000,&H00000000,&H00FFFFFF,&H00FFFFFF,0,0,0,0,100,100,0,0,3,22,0,5,60,60,0,1
 
@@ -87,13 +88,18 @@ def cmd_ass(work):
             core = re.sub(r'[^\w.À-ÿ]', '', t).strip('.')
             parts.append(Y + t + Wh if key.match(core) else t)
         hook = st < C.get('hook_until', 1.9)
-        pos = r'{\pos(540,1330)}' if hook else ''
+        pos = r'{\pos(540,1440)}' if hook else ''
         ev.append(f"Dialogue: 0,{ts(st)},{ts(en)},{'Hook' if hook else 'Sub'},,0,0,0,,{pos}{'' if st < 0.05 else POP}{' '.join(parts)}")
     for a, b, big, col, small in C.get('inserts', []):
         size = 190 if len(big) <= 7 else 150
         ev.append(f'Dialogue: 2,{ts(a)},{ts(b)},Big,,0,0,0,,{{\\pos(540,440)\\c{COL.get(col, col)}\\fs{size}}}{BIG if a > 0.05 else ''}{big}')
         if small:
             ev.append(f'Dialogue: 2,{ts(a + 0.12 if a > 0.05 else a)},{ts(b)},Small,,0,0,0,,{{\\pos(540,580)\\fad({90 if a > 0.05 else 0},120)}}{small}')
+    if C.get('title'):   # titolo d'apertura (copertina IG al fotogramma 0): riquadro nero, riga 1 gialla grande, riga 2 bianca
+        a, b, l1, l2 = C['title']
+        ev.append(f'Dialogue: 6,{ts(a)},{ts(b)},TitleBox,,0,0,0,,{{\\pos(540,430)\\fad(0,150)}}{l1}')
+        if l2:
+            ev.append(f'Dialogue: 6,{ts(a)},{ts(b)},TitleBox,,0,0,0,,{{\\pos(540,615)\\fs88\\c&HFFFFFF&\\fad(0,150)}}{l2}')
     if C.get('columns'):   # scheda "foglio" a due colonne (fotogramma da salvare): [start, end, sinistra, destra]
         a, b, left, right = C['columns']
         x0, y0, w, h = 90, 340, 900, 420

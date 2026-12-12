@@ -1,14 +1,70 @@
-{"hook_until":3.4,
- "keywords":"soldi|permesso|notte|supermercato|conto|conti|stancarsi|orario|30|minuti|giorno|letto|foglio|sei|colonne|solo|2013|53|settimane|meno|meglio|piccolo|breve|niente|investire|governare|appuntamento|salvalo",
- "fixes":{},
- "inserts":[[0.0,3.40,"I soldi","yellow","alle 3 di notte"],
-            [3.46,5.75,"3:00","white","di notte"],
-            [16.12,18.80,"Pensarci","yellow","non è fare i conti"],
-            [22.12,25.90,"30 minuti","yellow","stessa ora, stesso posto"],
-            [26.80,29.40,"Fuori orario?","white","scrivilo"],
-            [48.12,53.70,"53 persone","yellow","2 settimane"],
-            [61.70,63.60,"Studio piccolo","white","e breve"]],
- "columns":[35.76,40.40,"Dipende\\Nda me","Non dipende\\Nda me"],
- "cta":[71.64,77.10,"A che {R}ORA{K}?\\Nscrivilo nei commenti"],
- "music":"/tmp/r28t/audio/m480.mp3","music_db":-18,
- "whoosh":"/tmp/r28t/audio/s1489.mp3","pop":"/tmp/r28t/audio/s2357.mp3"}
+{
+ "hook_until": 3.4,
+ "keywords": "soldi|permesso|notte|supermercato|conto|conti|stancarsi|orario|30|minuti|giorno|letto|foglio|sei|colonne|solo|2013|53|settimane|meno|meglio|piccolo|breve|niente|investire|governare|appuntamento|salvalo",
+ "fixes": {},
+ "inserts": [
+  [
+   3.46,
+   5.75,
+   "3:00",
+   "white",
+   "di notte"
+  ],
+  [
+   16.12,
+   18.8,
+   "Pensarci",
+   "yellow",
+   "non è fare i conti"
+  ],
+  [
+   22.12,
+   25.9,
+   "30 minuti",
+   "yellow",
+   "stessa ora, stesso posto"
+  ],
+  [
+   26.8,
+   29.4,
+   "Fuori orario?",
+   "white",
+   "scrivilo"
+  ],
+  [
+   48.12,
+   53.7,
+   "53 persone",
+   "yellow",
+   "2 settimane"
+  ],
+  [
+   61.7,
+   63.6,
+   "Studio piccolo",
+   "white",
+   "e breve"
+  ]
+ ],
+ "columns": [
+  35.76,
+  40.4,
+  "Dipende\\Nda me",
+  "Non dipende\\Nda me"
+ ],
+ "cta": [
+  71.64,
+  77.1,
+  "A che {R}ORA{K}?\\Nscrivilo nei commenti"
+ ],
+ "music": "/tmp/r28t/audio/m480.mp3",
+ "music_db": -18,
+ "whoosh": "/tmp/r28t/audio/s1489.mp3",
+ "pop": "/tmp/r28t/audio/s2357.mp3",
+ "title": [
+  0.0,
+  3.4,
+  "I SOLDI",
+  "ALLE 3 DI NOTTE"
+ ]
+}
